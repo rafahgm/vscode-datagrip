@@ -1,0 +1,18 @@
+{
+  // Formatação pelo ESLint (@antfu/eslint-config), sem Prettier.
+  "prettier.enable": false,
+  "editor.formatOnSave": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "eslint.useFlatConfig": true,
+  "eslint.validate": [
+    "javascript",
+    "typescript",
+    "vue",
+    "json",
+    "jsonc",
+    "yaml",
+    "markdown"
+  ]
+}

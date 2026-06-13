@@ -1,0 +1,21 @@
+# Tudo é ignorado por padrão; abaixo só o que NÃO entra no .vsix.
+.vscode/**
+.vscode-test/**
+out/**
+ui/**
+test/**
+docs/**
+node_modules/**
+src/**
+
+**/*.ts
+**/*.map
+**/tsconfig*.json
+**/.eslintrc*
+eslint.config.mjs
+vite.config.ts
+vitest.config.ts
+esbuild.js
+.vscode-test.mjs
+.gitignore
+**/*.vsix

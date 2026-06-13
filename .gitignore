@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+*.vsix
+.vscode-test/
+*.log
+
+# Bancos de teste locais
+sample.sqlite
+*.sqlite-journal

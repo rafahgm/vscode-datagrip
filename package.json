@@ -1,0 +1,121 @@
+{
+  "publisher": "rafael",
+  "name": "vscode-db-explorer",
+  "displayName": "DB Explorer",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Explorador de bancos de dados (PostgreSQL, MySQL/MariaDB, SQLite) no estilo DataGrip, dentro do VSCode.",
+  "license": "MIT",
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dbExplorer",
+          "title": "DB Explorer",
+          "icon": "media/database.svg"
+        }
+      ]
+    },
+    "views": {
+      "dbExplorer": [
+        {
+          "id": "dbExplorer.connections",
+          "name": "Conexões"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "dbExplorer.connections",
+        "contents": "Nenhuma conexão cadastrada.\n[Nova conexão](command:dbExplorer.addConnection)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "dbExplorer.addConnection",
+        "title": "Nova conexão",
+        "category": "DB Explorer",
+        "icon": "$(add)"
+      },
+      {
+        "command": "dbExplorer.refresh",
+        "title": "Atualizar",
+        "category": "DB Explorer",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "dbExplorer.addConnection",
+          "when": "view == dbExplorer.connections",
+          "group": "navigation@1"
+        },
+        {
+          "command": "dbExplorer.refresh",
+          "when": "view == dbExplorer.connections",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DB Explorer",
+      "properties": {
+        "dbExplorer.connections": {
+          "type": "array",
+          "default": [],
+          "markdownDescription": "Conexões de banco de dados (sem senha — senhas ficam na SecretStorage). Definida na Milestone 2.",
+          "scope": "resource"
+        },
+        "dbExplorer.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 1,
+          "description": "Quantidade de registros por página na grade de dados."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js && vite build",
+    "watch": "node esbuild.js --watch",
+    "watch:ui": "vite build --watch",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "type-check": "tsc --noEmit && vue-tsc --noEmit -p ui/tsconfig.json",
+    "compile-tests": "tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "test:integration": "npm run build && npm run compile-tests && vscode-test",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vue": "^3.5.38"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^9.0.0",
+    "@tanstack/vue-table": "^8.21.3",
+    "@tanstack/vue-virtual": "^3.13.28",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^25.9.3",
+    "@types/vscode": "^1.120.0",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^3.0.0",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16",
+    "vitest": "^4.1.8",
+    "vue-tsc": "^3.3.4"
+  }
+}
